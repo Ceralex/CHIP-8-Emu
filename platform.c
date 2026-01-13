@@ -11,6 +11,7 @@ void Platform_Init(Platform *plat, char const *title, int windowWidth,
   plat->texture = SDL_CreateTexture(plat->renderer, SDL_PIXELFORMAT_RGBA8888,
                                     SDL_TEXTUREACCESS_STREAMING, textureWidth,
                                     textureHeight);
+  SDL_SetTextureScaleMode(plat->texture, SDL_SCALEMODE_NEAREST);
 }
 
 void Platform_Cleanup(Platform *plat) {
