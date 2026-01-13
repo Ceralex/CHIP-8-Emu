@@ -24,21 +24,15 @@ int main(int argc, char *argv[]) {
   bool quit = false;
 
   while (!quit) {
-    // Handle User Input
     quit = Platform_ProcessInput(chip8.keypad);
 
-    // Run one CPU Cycle
     Chip8_Cycle(&chip8);
 
-    // Update Display
     Platform_Update(&platform, chip8.video, videoPitch);
 
-    // Control Emulation Speed
-    // (Roughly simulates the clock speed by waiting 'cycleDelay' ms)
     SDL_Delay(cycleDelay);
   }
 
-  // 5. Cleanup
   Platform_Cleanup(&platform);
   return EXIT_SUCCESS;
 }
